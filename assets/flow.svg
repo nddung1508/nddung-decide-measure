@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">The decide and measure flow</title><desc id="d">Five steps: should we do it, which goal, which way, do the work, did it work. The result leads to the next idea.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6773"/></marker></defs>
+<rect width="1280" height="500" rx="20" fill="#FBFAF7"/>
+<text x="56" y="78" font-size="38" font-weight="700" fill="#1F2933">Decide, then measure</text>
+<text x="56" y="116" font-size="21" fill="#5B6773">One command runs three skills in order and skips the steps a task doesn't need.</text>
+<rect x="56" y="170" width="208" height="168" rx="14" fill="#FFFFFF" stroke="#CBD2D9" stroke-width="2"/>
+<text x="76" y="208" font-size="20" font-weight="700" fill="#C2410C">1</text>
+<text x="76" y="246" font-size="26" font-weight="700" fill="#1F2933">Should we</text><text x="76" y="277" font-size="26" font-weight="700" fill="#1F2933">do it?</text>
+<text x="76" y="314" font-size="17" fill="#5B6773">empirical-research</text>
+<path d="M268 254.0H292" stroke="#5B6773" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="296" y="170" width="208" height="168" rx="14" fill="#FFFFFF" stroke="#CBD2D9" stroke-width="2"/>
+<text x="316" y="208" font-size="20" font-weight="700" fill="#C2410C">2</text>
+<text x="316" y="246" font-size="26" font-weight="700" fill="#1F2933">Which</text><text x="316" y="277" font-size="26" font-weight="700" fill="#1F2933">goal?</text>
+<text x="316" y="314" font-size="17" fill="#5B6773">project-goals</text>
+<path d="M508 254.0H532" stroke="#5B6773" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="536" y="170" width="208" height="168" rx="14" fill="#FFFFFF" stroke="#CBD2D9" stroke-width="2"/>
+<text x="556" y="208" font-size="20" font-weight="700" fill="#C2410C">3</text>
+<text x="556" y="246" font-size="26" font-weight="700" fill="#1F2933">Which</text><text x="556" y="277" font-size="26" font-weight="700" fill="#1F2933">way?</text>
+<text x="556" y="314" font-size="17" fill="#5B6773">design-principles</text>
+<path d="M748 254.0H772" stroke="#5B6773" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="776" y="170" width="208" height="168" rx="14" fill="#1F2933" stroke="#1F2933" stroke-width="2"/>
+<text x="796" y="208" font-size="20" font-weight="700" fill="#FDBA74">4</text>
+<text x="796" y="246" font-size="26" font-weight="700" fill="#FFFFFF">Do the</text><text x="796" y="277" font-size="26" font-weight="700" fill="#FFFFFF">work</text>
+<text x="796" y="314" font-size="17" fill="#D5DBE1">your normal flow</text>
+<path d="M988 254.0H1012" stroke="#5B6773" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1016" y="170" width="208" height="168" rx="14" fill="#FFFFFF" stroke="#CBD2D9" stroke-width="2"/>
+<text x="1036" y="208" font-size="20" font-weight="700" fill="#C2410C">5</text>
+<text x="1036" y="246" font-size="26" font-weight="700" fill="#1F2933">Did it</text><text x="1036" y="277" font-size="26" font-weight="700" fill="#1F2933">work?</text>
+<text x="1036" y="314" font-size="17" fill="#5B6773">project-goals</text>
+<path d="M1120.0 342V400Q1120.0 420 1100.0 420H180.0Q160.0 420 160.0 400V346" fill="none" stroke="#5B6773" stroke-width="2.5" stroke-dasharray="7 7" marker-end="url(#a)"/>
+<rect x="450.0" y="402" width="380" height="36" fill="#FBFAF7"/><text x="640.0" y="427" text-anchor="middle" font-size="20" fill="#5B6773">the result shapes the next idea</text>
+</svg>
