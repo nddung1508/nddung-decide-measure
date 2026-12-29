@@ -1,13 +1,13 @@
 ---
 name: nddung-bug-hunt
-description: Hunt for UI/UX bugs in an Android app by driving several apksim instances at once, one user flow each, skipping what open pull or merge requests already fix, and reporting confirmed bugs with evidence. Use for "bug hunt", "hunt bugs", "find UI issues" or /nddung-bug-hunt, and whenever the user wants the app explored for visual, layout or rotation problems rather than one known bug fixed.
+description: Hunt for UI/UX bugs in an Android or Android TV app by driving several apksim instances at once, one user flow each, skipping what open pull or merge requests already fix, and reporting confirmed bugs with evidence. Use for "bug hunt", "hunt bugs", "find UI issues" or /nddung-bug-hunt, and whenever the user wants the app explored for visual, layout or rotation problems rather than one known bug fixed.
 ---
 
 # Bug hunt
 
 Find UI/UX bugs and prove them. Don't fix anything unless the user asks.
 
-Arguments, all optional: device (`phone` | `tablet`, default `tablet`), instances (default 2, max 4), area or flows, branch (default: the project's main development branch).
+Arguments, all optional: device (`phone` | `tablet` | `tv`; default `tv` for an Android TV app, otherwise `tablet`), instances (default 2, max 4), area or flows, branch (default: the project's main development branch).
 
 A bare number is the number of instances: `/nddung-bug-hunt 3` starts three. Without one, use 2. Don't ask about arguments; use the defaults and start.
 
@@ -73,6 +73,12 @@ It sends the commands, takes a screenshot, and prints the file and the scale fac
 - **Look at a screenshot before the first tap on any screen.** Coordinates are device pixels: multiply image pixels by the printed factor.
 - Prefer deeplinks to tapping through screens: `open <deeplink>`.
 - Run one step on every instance in the same call, and keep each call under about 60 seconds. Never use a bare `wait` in a shell that also started apksim: it waits for the app to quit. Wait for the helper's own process ids instead.
+
+### Android TV
+
+- Start with `--device tv`. A TV app usually has no normal launcher screen, so apksim stops with "no launcher activity". Add `--activity <applicationId>/<full class name>`, using the activity marked `LEANBACK_LAUNCHER` in the manifest.
+- Use the remote, not taps: `key DPAD_UP|DPAD_DOWN|DPAD_LEFT|DPAD_RIGHT [count]`, `key DPAD_CENTER` and `back`. Look at which item has focus before pressing `DPAD_CENTER`.
+- Skip the rotation checks. Check focus instead: is it always visible, does it move where you'd expect, can it get stuck, and does it return to the same item after `back`?
 
 ## 5. Check on every screen
 
