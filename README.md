@@ -2,15 +2,12 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Claude Code skills](https://img.shields.io/badge/Claude_Code-skills-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
-[![Bug hunt: Android and Android TV](https://img.shields.io/badge/Bug_hunt-Android_%7C_Android_TV-3DDC84?logo=android&logoColor=white)](#nddung-bug-hunt-android-and-android-tv-only)
 
 ![Five steps: should we do it, which goal, which way, do the work, did it work. The result shapes the next idea.](assets/flow.svg)
 
 A [Claude Code](https://claude.com/claude-code) skill that helps your agent choose the way you would choose, and check whether the change worked.
 
 You type `/nddung-decide-measure` followed by a task. It runs three smaller skills in the right order and skips the skips the ones the task doesn't need.
-
-This repo also has [`nddung-bug-hunt`](#nddung-bug-hunt-android-and-android-tv-only), a separate skill that looks for UI bugs. It is for Android and Android TV apps only.
  | Question it answers | Where it keeps the answer |
 | --- | --- | --- |
 | `empirical-research` | Should we do this at all? | `docs/research/` |
@@ -50,7 +47,7 @@ git clone https://github.com/nddung1508/nddung-decide-measure.git
 mkdir -p ~/.claude/skills && cp -R nddung-decide-measure/skills/* ~/.claude/skills/
 ```
 
-The second command replaces any skills you already have with the same names. `nddung-decide-measure` needs `design-principles`, `project-goals` and `empirical-research`, because it calls them. `nddung-bug-hunt` works alone, so leave that folder out if you don't build Android or Android TV apps.
+The second command replaces any skills you already have with the same names. All four folders are needed, because the main skill calls the other three.
 
 ## Set up a project
 
@@ -87,18 +84,11 @@ With no task, it reports what isn't measured, which goals have no target, whethe
 - A number that can't be measured is written as `not measured`, never estimated.
 - Risky or hard-to-undo steps need your OK, unless you have listed that kind of decision under **Agents decide**.
 
-It is not a bug finder. For UI bugs in an Android or Android TV app, use `nddung-bug-hunt` below.
+It is not a bug finder. For UI bugs in an Android or Android TV app, use [nddung-bug-hunt](https://github.com/nddung1508/nddung-bug-hunt).
 
-### nddung-bug-hunt (Android and Android TV only)
+## My other skills
 
-A separate skill for after the code is written. `/nddung-bug-hunt 3` opens your app in three [apksim](https://github.com/aglose/apksim) windows (2 if you leave out the number, 4 at most), follows a different user flow in each, and reports the UI bugs it can prove. On Android TV it uses the remote's keys and checks focus instead of rotation.
-
-```mermaid
-flowchart LR
-    A["Debug app"] --> B["Skip what open<br/>pull requests fix"] --> C["Drive each<br/>window"] --> D["Confirm<br/>twice"] --> E["Report"]
-```
-
-It needs a Mac with apksim and Python 3. It only browses, never fixes anything unless you ask, and stops at any terms or login screen. It can't check web pages inside the app, Google Play services, the camera or protected video.
+- [nddung-bug-hunt](https://github.com/nddung1508/nddung-bug-hunt): finds and proves UI bugs in Android and Android TV apps. Use it after coding.
 
 ## Credits
 
