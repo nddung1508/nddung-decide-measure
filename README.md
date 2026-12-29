@@ -89,3 +89,7 @@ It is not a bug finder. Use a code review for that.
 - The three-skill idea and their names come from [a post by Lauren Tan (@poteto)](https://x.com/poteto/status/2137630422595231887). These are not her files.
 - The three skills were written after reading [ystack](https://github.com/ychampion/ystack)'s versions and share some wording with them. ystack is MIT licensed; its licence is in [`licenses/ystack-LICENSE`](licenses/ystack-LICENSE).
 - The skills and this README were written with Claude Code.
+
+## Licence
+
+[MIT](LICENSE). The wording shared with ystack stays under [ystack's MIT licence](licenses/ystack-LICENSE).
