@@ -1,5 +1,7 @@
 # nddung-decide-measure
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 ![Five steps: should we do it, which goal, which way, do the work, did it work. The result shapes the next idea.](assets/flow.svg)
 
 A [Claude Code](https://claude.com/claude-code) skill that helps your agent choose the way you would choose, and check whether the change worked.
