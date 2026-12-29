@@ -1,6 +1,6 @@
 ---
-name: bug-hunt
-description: Hunt for UI/UX bugs in an Android app by driving several apksim instances at once, one user flow each, skipping what open pull or merge requests already fix, and reporting confirmed bugs with evidence. Use for "bug hunt", "hunt bugs", "find UI issues" or /bug-hunt, and whenever the user wants the app explored for visual, layout or rotation problems rather than one known bug fixed.
+name: nddung-bug-hunt
+description: Hunt for UI/UX bugs in an Android app by driving several apksim instances at once, one user flow each, skipping what open pull or merge requests already fix, and reporting confirmed bugs with evidence. Use for "bug hunt", "hunt bugs", "find UI issues" or /nddung-bug-hunt, and whenever the user wants the app explored for visual, layout or rotation problems rather than one known bug fixed.
 ---
 
 # Bug hunt
@@ -9,7 +9,7 @@ Find UI/UX bugs and prove them. Don't fix anything unless the user asks.
 
 Arguments, all optional: device (`phone` | `tablet`, default `tablet`), instances (default 2, max 4), area or flows, branch (default: the project's main development branch).
 
-A bare number is the number of instances: `/bug-hunt 3` starts three. Without one, use 2. Don't ask about arguments; use the defaults and start.
+A bare number is the number of instances: `/nddung-bug-hunt 3` starts three. Without one, use 2. Don't ask about arguments; use the defaults and start.
 
 Keep the APK copy, screenshots and notes in the session scratchpad, called `$HUNT_OUT` below.
 
