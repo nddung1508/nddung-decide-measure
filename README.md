@@ -6,7 +6,7 @@ A [Claude Code](https://claude.com/claude-code) skill that helps your agent choo
 
 You type `/nddung-decide-measure` followed by a task. It runs three smaller skills in the right order and skips the skips the ones the task doesn't need.
 
-This repo also has [`nddung-bug-hunt`](#nddung-bug-hunt), a separate skill that looks for UI bugs in Android apps.
+This repo also has [`nddung-bug-hunt`](#nddung-bug-hunt-android-only), a separate skill that looks for UI bugs. It is for Android apps only.
  | Question it answers | Where it keeps the answer |
 | --- | --- | --- |
 | `empirical-research` | Should we do this at all? | `docs/research/` |
@@ -85,34 +85,16 @@ With no task, it reports what isn't measured, which goals have no target, whethe
 
 It is not a bug finder. For UI bugs in an Android app, use `nddung-bug-hunt` below.
 
-## nddung-bug-hunt
+### nddung-bug-hunt (Android only)
 
-Type `/nddung-bug-hunt` in an Android project. It opens the app in several [apksim](https://github.com/aglose/apksim) windows at once, follows a different user flow in each, and reports the UI bugs it can prove. It never fixes anything unless you ask.
+A separate skill for after the code is written. `/nddung-bug-hunt 3` opens your Android app in three [apksim](https://github.com/aglose/apksim) windows (2 if you leave out the number, 4 at most), follows a different user flow in each, and reports the UI bugs it can prove.
 
 ```mermaid
-flowchart TD
-    A(["/nddung-bug-hunt + number"]) --> C["Reuse or build the debug app"]
-    C --> D["List what open pull requests already fix"]
-    D --> B["Open that many windows<br/>2 by default, 4 at most"]
-    B --> E["Window A<br/>home, search"]
-    B --> F["Window B<br/>detail pages, sign-in screen"]
-    E --> G["Check each screen:<br/>rotation, hidden content, clipped states"]
-    F --> G
-    G --> H{"Seen twice or measured,<br/>and not already being fixed?"}
-    H -- yes --> I(["Report: steps, cause, evidence"])
-    H -- no --> J(["Drop it, or list it as skipped"])
+flowchart LR
+    A["Debug app"] --> B["Skip what open<br/>pull requests fix"] --> C["Drive each<br/>window"] --> D["Confirm<br/>twice"] --> E["Report"]
 ```
 
-```text
-/nddung-bug-hunt
-/nddung-bug-hunt 3
-/nddung-bug-hunt phone 3 search
-```
-
-- **Needs** a Mac with apksim and Python 3, because the helper script uses macOS tools.
-- **Stops and asks you** at any terms, consent or login screen.
-- **Only browses** when an account is signed in: no likes, purchases, comments or edits.
-- **Can't check** web pages inside the app, Google Play services, the camera or protected video, because apksim doesn't support them.
+It needs a Mac with apksim and Python 3. It only browses, never fixes anything unless you ask, and stops at any terms or login screen. It can't check web pages inside the app, Google Play services, the camera or protected video.
 
 ## Credits
 
