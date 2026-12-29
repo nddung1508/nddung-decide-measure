@@ -1,6 +1,8 @@
 # nddung-decide-measure
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Claude Code skills](https://img.shields.io/badge/Claude_Code-skills-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
+[![Bug hunt: Android and Android TV](https://img.shields.io/badge/Bug_hunt-Android_%7C_Android_TV-3DDC84?logo=android&logoColor=white)](#nddung-bug-hunt-android-and-android-tv-only)
 
 ![Five steps: should we do it, which goal, which way, do the work, did it work. The result shapes the next idea.](assets/flow.svg)
 
