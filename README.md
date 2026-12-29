@@ -4,9 +4,10 @@
 
 A [Claude Code](https://claude.com/claude-code) skill that helps your agent choose the way you would choose, and check whether the change worked.
 
-You type `/nddung-decide-measure` followed by a task. It runs three smaller skills in the right order and skips the ones the task doesn't need.
+You type `/nddung-decide-measure` followed by a task. It runs three smaller skills in the right order and skips the skips the ones the task doesn't need.
 
-| Skill | Question it answers | Where it keeps the answer |
+This repo also has [`bug-hunt`](#bug-hunt), a separate skill that looks for UI bugs in Android apps.
+ | Question it answers | Where it keeps the answer |
 | --- | --- | --- |
 | `empirical-research` | Should we do this at all? | `docs/research/` |
 | `design-principles` | Which way should we do it? | `docs/PRINCIPLES.md` |
@@ -45,7 +46,7 @@ git clone https://github.com/nddung1508/nddung-decide-measure.git
 mkdir -p ~/.claude/skills && cp -R nddung-decide-measure/skills/* ~/.claude/skills/
 ```
 
-The second command replaces any skills you already have with the same four names. All four folders are needed: the main skill calls the other three.
+The second command replaces any skills you already have with the same names. `nddung-decide-measure` needs `design-principles`, `project-goals` and `empirical-research`, because it calls them. `bug-hunt` works alone, so leave that folder out if you don't build Android apps.
 
 ## Set up a project
 
@@ -82,7 +83,36 @@ With no task, it reports what isn't measured, which goals have no target, whethe
 - A number that can't be measured is written as `not measured`, never estimated.
 - Risky or hard-to-undo steps need your OK, unless you have listed that kind of decision under **Agents decide**.
 
-It is not a bug finder. Use a code review for that.
+It is not a bug finder. For UI bugs in an Android app, use `bug-hunt` below.
+
+## bug-hunt
+
+Type `/bug-hunt` in an Android project. It opens the app in several [apksim](https://github.com/aglose/apksim) windows at once, follows a different user flow in each, and reports the UI bugs it can prove. It never fixes anything unless you ask.
+
+```mermaid
+flowchart TD
+    A(["/bug-hunt + number"]) --> C["Reuse or build the debug app"]
+    C --> D["List what open pull requests already fix"]
+    D --> B["Open that many windows<br/>2 by default, 4 at most"]
+    B --> E["Window A<br/>home, search"]
+    B --> F["Window B<br/>detail pages, sign-in screen"]
+    E --> G["Check each screen:<br/>rotation, hidden content, clipped states"]
+    F --> G
+    G --> H{"Seen twice or measured,<br/>and not already being fixed?"}
+    H -- yes --> I(["Report: steps, cause, evidence"])
+    H -- no --> J(["Drop it, or list it as skipped"])
+```
+
+```text
+/bug-hunt
+/bug-hunt 3
+/bug-hunt phone 3 search
+```
+
+- **Needs** a Mac with apksim and Python 3, because the helper script uses macOS tools.
+- **Stops and asks you** at any terms, consent or login screen.
+- **Only browses** when an account is signed in: no likes, purchases, comments or edits.
+- **Can't check** web pages inside the app, Google Play services, the camera or protected video, because apksim doesn't support them.
 
 ## Credits
 
